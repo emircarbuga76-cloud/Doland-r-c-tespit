@@ -1,248 +1,46 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dolandırıcı Tespit</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#f9fafb;color:#1f2937;line-height:1.6}
-header{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 5px rgba(0,0,0,.1);position:sticky;top:0;z-index:100}
-.logo{font-size:18px;font-weight:bold}
-.logo span{color:#b91c1c}
-.hero{background:linear-gradient(135deg,#1f2937,#111);color:#fff;padding:40px 20px;text-align:center}
-.hero h1{font-size:28px;margin-bottom:10px}
-.hero h1 span{color:#f87171}
-.hero p{font-size:14px;opacity:.9;margin-bottom:20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:500px;margin:0 auto}
-.stat{background:rgba(255,255,255,.1);padding:15px;border-radius:8px}
-.stat .num{font-size:24px;font-weight:bold;color:#f87171;display:block}
-.stat .lbl{font-size:10px;opacity:.8}
-.container{max-width:1000px;margin:0 auto;padding:30px 20px}
-.section{margin-bottom:40px}
-.section h2{font-size:22px;margin-bottom:15px;color:#1f2937}
-.section p{font-size:14px;color:#666;margin-bottom:20px}
-.alert{background:#fee2e2;border-left:4px solid #b91c1c;padding:15px;border-radius:8px;margin-bottom:20px}
-.alert strong{color:#b91c1c;font-size:12px;display:block;margin-bottom:5px}
-.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px;margin-bottom:20px}
-.phone{background:#fff;padding:18px;border-radius:10px;border:1px solid #e5e7eb}
-.phone:hover{border-color:#b91c1c}
-.phone .num{font-size:18px;font-weight:bold;color:#b91c1c;font-family:monospace;margin-bottom:8px}
-.phone .type{font-size:11px;color:#666;text-transform:uppercase;margin-bottom:10px;font-weight:bold}
-.phone .desc{font-size:13px;line-height:1.6;margin-bottom:10px}
-.phone .tag{background:#fee2e2;color:#b91c1c;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:bold}
-.pattern{background:#fff;padding:20px;border-radius:10px;border:1px solid #e5e7eb;margin-bottom:20px}
-.pattern h3{font-size:16px;margin-bottom:12px}
-.pattern ul{list-style:none}
-.pattern li{padding:10px 0;border-bottom:1px solid #eee;display:flex;gap:10px;font-size:13px}
-.pattern li:last-child{border:none}
-.pattern .mark{width:20px;height:20px;background:#b91c1c;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;flex-shrink:0}
-.types{display:grid;gap:12px}
-.type{background:#fff;padding:16px;border-radius:10px;border:1px solid #e5e7eb;display:grid;grid-template-columns:auto 1fr;gap:14px}
-.type-icon{width:40px;height:40px;background:#fee2e2;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold;color:#b91c1c}
-.type h4{font-size:14px;margin-bottom:4px}
-.type p{font-size:12px;color:#666;margin-bottom:8px}
-.signs{display:flex;flex-wrap:wrap;gap:4px}
-.sign{background:#fef3c7;color:#d97706;font-size:9px;padding:2px 8px;border-radius:4px;font-weight:bold}
-.tabs{display:flex;gap:5px;margin-bottom:20px;border-bottom:2px solid #e5e7eb;overflow-x:auto}
-.tab{padding:10px 15px;background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;font-weight:bold;color:#666;font-size:13px;white-space:nowrap}
-.tab.active{color:#b91c1c;border-bottom-color:#b91c1c}
-.panel{display:none}
-.panel.active{display:block}
-.card{background:#fff;padding:20px;border-radius:10px;border:1px solid #e5e7eb;margin-bottom:15px}
-.card h3{font-size:16px;margin-bottom:10px}
-.card ul{list-style:none}
-.card li{padding:8px 0 8px 20px;position:relative;font-size:13px;border-bottom:1px dashed #eee}
-.card li:last-child{border:none}
-.card li:before{content:'';position:absolute;left:0;top:14px;width:10px;height:10px;background:#fee2e2;border-radius:50%}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.tip{background:#fff;padding:18px;border-radius:10px;border:1px solid #e5e7eb}
-.tip-num{display:inline-block;background:#1f2937;color:#fff;width:28px;height:28px;border-radius:8px;text-align:center;line-height:28px;font-weight:bold;font-size:12px;margin-bottom:10px}
-.tip h4{font-size:14px;margin-bottom:6px}
-.tip p{font-size:12px;color:#666}
-.report{background:linear-gradient(135deg,#1e3a8a,#312e81);color:#fff;padding:30px;border-radius:12px;text-align:center}
-.report h3{font-size:20px;margin-bottom:10px}
-.report p{font-size:13px;opacity:.9;margin-bottom:20px}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:600px;margin:0 auto}
-.links a{background:rgba(255,255,255,.1);color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:12px}
-.faq{background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:10px;overflow:hidden}
-.faq-q{padding:15px;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between}
-.faq-q:after{content:'+';font-size:20px}
-.faq.open .faq-q:after{content:'-'}
-.faq-a{padding:0 15px 15px;font-size:13px;color:#666;display:none}
-.faq.open .faq-a{display:block}
-.legal{background:#fff;padding:20px;border-radius:10px;border:1px solid #e5e7eb;margin-bottom:15px}
-.legal h3{font-size:16px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #eee}
-.legal h4{font-size:14px;margin:12px 0 6px}
-.legal p{font-size:12px;color:#666;margin-bottom:10px}
-.legal ul{margin:10px 0 10px 18px;font-size:12px;color:#666}
-footer{background:#1f2937;color:#9ca3af;padding:30px 20px;text-align:center;font-size:12px}
-footer .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
-footer .copy{width:30px;height:30px;border:2px solid #9ca3af;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff}
-footer .name{font-size:16px;font-weight:bold;color:#fff}
-footer .name span{color:#f87171}
-footer p{margin-bottom:6px}
-footer .bottom{margin-top:15px;padding-top:15px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;opacity:.7}
-@media(max-width:768px){.hero h1{font-size:24px}.stats{grid-template-columns:1fr}.phones{grid-template-columns:1fr}.type{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Güncelleme Yapılıyor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px;
+      text-align: center;
+    }
+    .box {
+      max-width: 440px;
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 32px 24px;
+    }
+    h1 { font-size: 24px; margin-bottom: 12px; color: #38bdf8; }
+    p { font-size: 15px; line-height: 1.6; color: #cbd5e1; margin-bottom: 16px; }
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+    }
+  </style>
 </head>
 <body>
-<header><div class="logo">Dolandırıcı<span>Tespit</span></div></header>
-<div class="hero">
-<h1>Dolandırıcılara Karşı <span>Savunma Kalkanınız</span></h1>
-<p>Türkiye'de en sık kullanılan dolandırıcı numaralar ve korunma rehberi</p>
-<div class="stats">
-<div class="stat"><span class="num">312</span><span class="lbl">Alan Kodu</span></div>
-<div class="stat"><span class="num">..11</span><span class="lbl">Şüpheli Bitiş</span></div>
-<div class="stat"><span class="num">%78</span><span class="lbl">Yaşlı Hedef</span></div>
-</div>
-</div>
-<div class="container">
-<div class="alert"><strong>ACİL UYARI - 2027</strong>312 alan kodlu ve 11 ile biten numaralarda %340 artış. Cevap vermeyin, geri aramayın.</div>
-
-<div class="section">
-<h2>Bilinen Dolandırıcı Numaralar</h2>
-<p>KVKK kapsamında yıldızlanmıştır. Bu numaralardan gelen aramaları yanıtlamayın.</p>
-<div class="phones">
-<div class="phone"><div class="num">+90 312 *** ** **</div><div class="type">Ankara Dolandırıcılığı</div><div class="desc">Banka güvenlik birimi olarak arar, kart bilgisi ister. VoIP kullanır.</div><div class="tag">YÜKSEK TEHLİKE</div></div>
-<div class="phone"><div class="num">+90 532 *** ** 11</div><div class="type">Sesli Mesaj</div><div class="desc">Otomatik mesaj: "Kargonuz teslim edilemedi". Yüksek ücretli hatta yönlendirir.</div><div class="tag">YÜKSEK TEHLİKE</div></div>
-<div class="phone"><div class="num">0312 *** ** **</div><div class="type">Kargo</div><div class="desc">"Kargo teslim edilemedi" SMS'i. Trojan linki gönderir.</div><div class="tag">YÜKSEK TEHLİKE</div></div>
-<div class="phone"><div class="num">0312 *** ** **</div><div class="type">Vergi Dairesi</div><div class="desc">"Vergi borcu var" diyerek sahte ödeme linki gönderir.</div><div class="tag">YÜKSEK TEHLİKE</div></div>
-<div class="phone"><div class="num">0312 *** ** **</div><div class="type">Savcılık</div><div class="desc">"Dava açıldı" diyerek paniğe sevk eder.</div><div class="tag">YÜKSEK TEHLİKE</div></div>
-<div class="phone"><div class="num">0312 *** ** **</div><div class="type">PTT</div><div class="desc">Sahte PTT sitesi ile kredi kartı bilgisi çalar.</div><div class="tag">YÜKSEK TEHLİKE</div></div>
-<div class="phone"><div class="num">0312 *** ** **</div><div class="type">E-Devlet</div><div class="desc">Sahte e-Devlet sitesi ile TC kimlik çalar.</div><div class="tag">YÜKSEK TEHLİKE</div></div>
-<div class="phone"><div class="num">0312 *** ** **</div><div class="type">Yatırım</div><div class="desc">"Günlük %5 kazanç" vaadi ile sahte kripto platformu.</div><div class="tag">YÜKSEK TEHLİKE</div></div>
-</div>
-</div>
-
-<div class="pattern">
-<h3>Dolandırıcı Numaraların Ortak Özellikleri</h3>
-<ul>
-<li><span class="mark">1</span><strong>312 ile başlar:</strong> Ankara alan kodu, VoIP ile sahteleştirilir.</li>
-<li><span class="mark">2</span><strong>11 ile biter:</strong> Ardışık sayılar, sistemli numaralandırma.</li>
-<li><span class="mark">3</span><strong>Kısa çalar:</strong> 1-2 kez çalıp kapatır, geri aramanızı bekler.</li>
-<li><span class="mark">4</span><strong>SMS ile link:</strong> Aciliyet içeren mesajlarla kötü link gönderir.</li>
-<li><span class="mark">5</span><strong>WhatsApp'tan arar:</strong> Resmi kurum logosu profil fotoğrafı.</li>
-<li><span class="mark">6</span><strong>Sahte arayan kimliği:</strong> Caller ID spoofing ile her isim yazdırılır.</li>
-<li><span class="mark">7</span><strong>Psikolojik baskı:</strong> "Hemen", "acil" kelimeleriyle düşünmenizi engeller.</li>
-<li><span class="mark">8</span><strong>KVKK gizlemesi:</strong> Gerçek numaralar savcılık kayıtlarında, kamuya yıldızlı gösterilir.</li>
-</ul>
-</div>
-
-<div class="section">
-<h2>Dolandırıcı Taktikleri</h2>
-<div class="types">
-<div class="type"><div class="type-icon">01</div><div><h4>Aciliyet ve Korku</h4><p>"Hesabınız kapatılacak" mesajları. Acil durumlarda mantıklı düşünme %70 azalır.</p><div class="signs"><span class="sign">Zaman baskısı</span><span class="sign">Tehdit</span><span class="sign">Hızlı karar</span></div></div></div>
-<div class="type"><div class="type-icon">02</div><div><h4>Otorite Taklidi</h4><p>Banka, savcılık, PTT adı kullanılır. Gerçek kurumlar telefonla şifre istemez.</p><div class="signs"><span class="sign">Resmi kurum</span><span class="sign">Kimlik isteği</span><span class="sign">Şifre talebi</span></div></div></div>
-<div class="type"><div class="type-icon">03</div><div><h4>Sahte Link</h4><p>"Kargo teslim edilemedi" SMS'i ile sahte link. Domain farklıdır.</p><div class="signs"><span class="sign">Kısa link</span><span class="sign">Yazım hatası</span><span class="sign">Acil tıklama</span></div></div></div>
-<div class="type"><div class="type-icon">04</div><div><h4>Sahte Yatırım</h4><p>"Günlük %5 kazanç" vaadi. İlk küçük kazanç, sonra büyük para alınıp kaybolunur.</p><div class="signs"><span class="sign">Garanti kazanç</span><span class="sign">WhatsApp grup</span><span class="sign">Kripto</span></div></div></div>
-<div class="type"><div class="type-icon">05</div><div><h4>Romantik Dolandırıcılık</h4><p>Sosyal medyadan tanışma, haftalarca güven, sonra "acil para" bahanesi.</p><div class="signs"><span class="sign">Duygusal bağ</span><span class="sign">Yüz yüze yok</span><span class="sign">Para</span></div></div></div>
-<div class="type"><div class="type-icon">06</div><div><h4>Teknik Destek</h4><p>"Bilgisayarınıza virüs bulaştı" diyerek uzaktan erişim alırlar.</p><div class="signs"><span class="sign">Soğuk arama</span><span class="sign">Uzaktan erişim</span><span class="sign">Ekran paylaşımı</span></div></div></div>
-<div class="type"><div class="type-icon">07</div><div><h4>Aile Taklidi</h4><p>"Anne, telefonum bozuldu" mesajı. WhatsApp profil fotoğrafı çalınır.</p><div class="signs"><span class="sign">Bilinmeyen numara</span><span class="sign">Acil para</span><span class="sign">Ses yok</span></div></div></div>
-<div class="type"><div class="type-icon">08</div><div><h4>Çekiliş Sahtekarlığı</h4><p>"iPhone kazandınız, kargo ücreti öde" mesajı. Önce küçük ücret, sonra ek ücretler.</p><div class="signs"><span class="sign">Katılmadığın çekiliş</span><span class="sign">Ön ödeme</span><span class="sign">Bilgi talebi</span></div></div></div>
-</div>
-</div>
-
-<div class="section">
-<h2>Korunma Rehberi</h2>
-<div class="tabs">
-<button class="tab active" data-target="yasli">Yaşlılar</button>
-<button class="tab" data-target="yetiskin">Yetişkinler</button>
-<button class="tab" data-target="genc">Gençler</button>
-<button class="tab" data-target="cocuk">Çocuklar</button>
-</div>
-<div class="panel active" id="yasli"><div class="card"><h3>Yaşlılar (60+)</h3><ul><li><strong>Bilinmeyen numarayı geri aramayın.</strong></li><li><strong>Banka şifre istemez.</strong></li><li><strong>Kapıdaki görevlilere inanmayın.</strong></li><li><strong>Torun mesajlarına dikkat.</strong></li><li><strong>SMS linklerine tıklamayın.</strong></li><li><strong>Yalnız karar vermeyin.</strong></li></ul></div></div>
-<div class="panel" id="yetiskin"><div class="card"><h3>Yetişkinler (30-59)</h3><ul><li><strong>İş ilanlarına dikkat.</strong></li><li><strong>Kripto gruplarından uzak durun.</strong></li><li><strong>2FA açın.</strong></li><li><strong>Ortak WiFi'da işlem yapmayın.</strong></li><li><strong>Ekstrenizi kontrol edin.</strong></li></ul></div></div>
-<div class="panel" id="genc"><div class="card"><h3>Gençler (18-29)</h3><ul><li><strong>Verify DM'leri sahtedir.</strong></li><li><strong>Sahte giveaway.</strong></li><li><strong>Bedava skin vaatleri.</strong></li><li><strong>Sahte kripto projeleri.</strong></li></ul></div></div>
-<div class="panel" id="cocuk"><div class="card"><h3>Çocuklar (7-17)</h3><ul><li><strong>Tanımadığın kişilerle konuşma.</strong></li><li><strong>Kişisel bilgi paylaşma.</strong></li><li><strong>"Bedava" şeylere dikkat.</strong></li><li><strong>Rahatsız edici mesajları söyle.</strong></li><li><strong>Şifreni paylaşma.</strong></li></ul></div></div>
-</div>
-
-<div class="section">
-<h2>10 Korunma Kuralı</h2>
-<div class="tips">
-<div class="tip"><div class="tip-num">1</div><h4>Şifre Paylaşma</h4><p>Banka, e-Devlet şifrenizi KİMSEYLE paylaşmayın.</p></div>
-<div class="tip"><div class="tip-num">2</div><h4>SMS Kodu Vermeyin</h4><p>6 haneli doğrulama kodlarını kimseye söylemeyin.</p></div>
-<div class="tip"><div class="tip-num">3</div><h4>Linklere Tıklamayın</h4><p>SMS, WhatsApp linklerine tıklamayın.</p></div>
-<div class="tip"><div class="tip-num">4</div><h4>Aciliyete Kanmayın</h4><p>"Hemen", "acil" diyenler düşünmenizi engeller.</p></div>
-<div class="tip"><div class="tip-num">5</div><h4>Ön Ödeme Yapmayın</h4><p>"Kapora", "sigorta" isteyen dolandırıcıdır.</p></div>
-<div class="tip"><div class="tip-num">6</div><h4>Garanti Kazanca İnanmayın</h4><p>"Günlük %5 kazanç" yalandır.</p></div>
-<div class="tip"><div class="tip-num">7</div><h4>Arayan Kimliğine Güvenmeyin</h4><p>"Ziraat Bankası" yazsa bile sahte olabilir.</p></div>
-<div class="tip"><div class="tip-num">8</div><h4>Uzaktan Erişim Vermeyin</h4><p>TeamViewer, AnyDesk ile erişim vermeyin.</p></div>
-<div class="tip"><div class="tip-num">9</div><h4>Güçlü Şifre Kullanın</h4><p>Her hesap için farklı, 12+ karakterli şifre.</p></div>
-<div class="tip"><div class="tip-num">10</div><h4>Doğrulayın</h4><p>Şüpheliyseniz durun. 155'i arayın.</p></div>
-</div>
-</div>
-
-<div class="section">
-<h2>Dolandırıcılığı Bildirin</h2>
-<div class="report">
-<h3>Resmi Kanallar</h3>
-<p>Başvurular ücretsizdir, kimliğiniz gizli tutulur.</p>
-<div class="links">
-<a href="https://www.siber.pol.tr" target="_blank">Siber Suçlar</a>
-<a href="https://www.ihbarweb.org.tr" target="_blank">İhbar Web</a>
-<a href="tel:155">155 Polis</a>
-<a href="tel:112">112 Acil</a>
-</div>
-</div>
-</div>
-
-<div class="section">
-<h2>Sık Sorulan Sorular</h2>
-<div class="faq"><div class="faq-q">312 ile başlayan her numara dolandırıcı mı?</div><div class="faq-a">Hayır. 312 Ankara alan kodudur. Ancak dolandırıcılar sık kullanır.</div></div>
-<div class="faq"><div class="faq-q">Para kaptırdım, ne yapmalıyım?</div><div class="faq-a">Hemen 155 veya 112'yi arayın. Bankanıza haber verin.</div></div>
-<div class="faq"><div class="faq-q">Gerçek banka bilgi ister mi?</div><div class="faq-a">Hayır. Gerçek bankalar telefonla şifre ASLA istemez.</div></div>
-<div class="faq"><div class="faq-q">Numaralar neden yıldızlı?</div><div class="faq-a">KVKK kapsamında tam gösterilmez.</div></div>
-</div>
-
-<div class="section">
-<h2>Yasal Bilgiler</h2>
-<div class="legal">
-<h3>Gizlilik Politikası</h3>
-<p>Bu platform KVKK kapsamında faaliyet göstermektedir.</p>
-<h4>Veri Toplama</h4>
-<p>Kullanıcı verisi toplamaz. İstatistikler anonimdir.</p>
-<h4>Telefon Numaraları</h4>
-<p>Numaralar KVKK kapsamında yıldızlanır. Tam numaralar sadece kolluk kuvvetlerinde mevcuttur.</p>
-<h4>Kaynaklar</h4>
-<p>BTK ihbar kayıtları, Emniyet raporları ve tüketici şikayetleri.</p>
-</div>
-<div class="legal">
-<h3>Hizmet Şartları</h3>
-<p>Platformu kullanarak şartları kabul edersiniz:</p>
-<ul><li>Bilgiler bilgilendirme amaçlıdır</li><li>Hukuki danışmanlık yerine geçmez</li><li>Kullanıcılar kötü amaçla kullanamaz</li><li>İçerik doğruluğu için özen gösterilir</li></ul>
-<h4>Sorumluluk Reddi</h4>
-<p>Bilgiler "olduğu gibi" sunulmaktadır. Kullanıcılar yaptıkları işlemlerden sorumludur.</p>
-</div>
-<div class="legal">
-<h3>KVKK Aydınlatma Metni</h3>
-<p>6698 sayılı KVKK uyarınca:</p>
-<ul><li><strong>Veri Sorumlusu:</strong> Dolandırıcı Tespit Yönetimi</li><li><strong>Amaç:</strong> Kamuoyunu bilgilendirmek</li><li><strong>Yöntem:</strong> Resmi kaynaklardan derleme</li><li><strong>Haklar:</strong> KVKK madde 11 kapsamında bilgi talep hakkı</li></ul>
-<p><strong>Bu site resmi kurum değildir.</strong></p>
-</div>
-</div>
-
-</div>
-
-<footer>
-<div class="brand">
-<div class="copy">C</div>
-<div class="name">Dolandırıcı<span>Tespit</span></div>
-</div>
-<p>Bilgi güçtür, korunmak sizin elinizde.</p>
-<p>Acil durumlarda 155 veya 112'yi arayın.</p>
-<div class="bottom">
-<p>© 2027 Dolandırıcı Tespit - Tüm hakları saklıdır</p>
-<p>Tüm bilgiler kamu kaynaklarına dayanmaktadır. Numaralar KVKK kapsamında yıldızlanmıştır.</p>
-</div>
-</footer>
-
-<script>
-var tabs=document.querySelectorAll('.tab');
-var panels=document.querySelectorAll('.panel');
-for(var i=0;i<tabs.length;i++){tabs[i].onclick=function(){var t=this.getAttribute('data-target');for(var j=0;j<tabs.length;j++)tabs[j].classList.remove('active');for(var j=0;j<panels.length;j++)panels[j].classList.remove('active');this.classList.add('active');document.getElementById(t).classList.add('active')}}
-var faqs=document.querySelectorAll('.faq');
-for(var i=0;i<faqs.length;i++){faqs[i].querySelector('.faq-q').onclick=function(){this.parentElement.classList.toggle('open')}}
-</script>
+  <div class="box">
+    <h1>Site Güncelleniyor</h1>
+    <p>Şu anda siteye yeni özellikler ve düzenlemeler ekliyoruz. Kısa süre içinde tekrar yayında olacağız.</p>
+    <span class="tag">Bakım Modu Aktif</span>
+  </div>
 </body>
 </html>
