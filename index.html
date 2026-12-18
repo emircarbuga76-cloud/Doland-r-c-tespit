@@ -1,209 +1,73 @@
-
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050508">
-<meta name="description" content="Telefon, mesaj ve sosyal medya dolandırıcılıklarına karşı güvenlik bilgilendirmeleri.">
-<title>Dolandırıcı Tespit | Dijital Güvenlik ve Ödül Kulübü</title>
 <style>
-:root{--bg:#050508;--panel:#101522;--blue:#3b82f6;--green:#10d69a;--muted:#9ca3af;--line:#ffffff18}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg);color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;min-height:100vh;overflow-x:hidden}
-button,a{font:inherit}
-button{color:inherit}
-.stars-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 22%,#11101f55 0,transparent 48%),radial-gradient(ellipse at 12% 70%,#15244a22 0,transparent 42%)}
-.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:0 0 7px 1px #9fc5ff;animation:twinkle var(--twinkle,3s) ease-in-out infinite,drift var(--drift,14s) ease-in-out infinite}.star.big{width:3px;height:3px;box-shadow:0 0 10px 2px #b7d2ff}.ataturk-top{position:relative;text-align:center;padding:28px 15px 18px;overflow:hidden}.ataturk-signature{display:block;width:min(560px,94vw);height:auto;margin:0 auto;overflow:visible;filter:drop-shadow(0 0 7px #fff8) drop-shadow(0 0 17px #ffe9b466);animation:signatureGlow 4.8s ease-in-out infinite}.ataturk-signature text{font-family:'Brush Script MT','Segoe Script','URW Chancery L',cursive;font-style:italic;font-size:74px;letter-spacing:-3px;fill:#fff9e9}.ataturk-signature .swoosh{fill:none;stroke:#fff8e9;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:drawSwoosh 3.8s ease forwards}.ataturk-caption{color:#d8d5c9;font-size:10px;letter-spacing:4px;margin-top:-2px;opacity:.65}@keyframes signatureGlow{0%,100%{filter:drop-shadow(0 0 5px #fff7) drop-shadow(0 0 13px #ffe9b344)}50%{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 24px #ffe9b399)}}@keyframes drawSwoosh{to{stroke-dashoffset:0}}
-@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
-@keyframes drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(12px,-16px,0)}}
-.meteor{position:absolute;top:0;left:0;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff,0 0 18px 5px #78aaff;animation:meteorMove 3.1s ease-out forwards}
-.meteor:after{content:"";position:absolute;right:1px;top:1px;width:115px;height:2px;transform:rotate(-35deg);transform-origin:right center;background:linear-gradient(90deg,transparent,rgba(120,170,255,.48),#fff);border-radius:2px}
-@keyframes meteorMove{0%{transform:translate(0,0) rotate(-35deg);opacity:0}12%{opacity:1}78%{opacity:.95}100%{transform:translate(-290px,350px) rotate(-35deg);opacity:0}}
-.site{position:relative;z-index:1}
-.ataturk-top{text-align:center;padding:24px 15px 10px}
-.ataturk-sig{font-family:"Brush Script MT",cursive;font-size:clamp(40px,8vw,68px);font-style:italic;color:#fff;text-shadow:0 0 18px #ffffff66}
-.disclaimer-top{padding:11px 18px;text-align:center;background:linear-gradient(90deg,#1e3a8a,#3b82f6);color:#fff;font-size:12px;font-weight:650}
-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(18px,calc((100% - 1040px)/2));background:#050508ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{font-size:clamp(18px,4vw,24px);font-weight:800;color:#fff;white-space:nowrap}.logo span{color:var(--blue)}
-.secure-badge{font-size:11px;color:#22c55e;border:1px solid #22c55e55;background:#22c55e18;padding:6px 11px;border-radius:30px;white-space:nowrap}
-.hero{text-align:center;padding:42px 18px 48px;max-width:900px;margin:auto}
-.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.2;margin-bottom:16px;background:linear-gradient(120deg,#fff,#60a5fa);background-clip:text;-webkit-background-clip:text;color:transparent}
-.hero p{color:var(--muted);max-width:700px;margin:0 auto 25px}
-.social-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.social-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:190px;padding:14px 25px;border-radius:50px;color:#fff;text-decoration:none;font-weight:750;cursor:pointer;position:relative;z-index:3;transition:transform .2s,filter .2s}
-.social-btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
-.social-btn:focus-visible,.tab:focus-visible,.faq-q:focus-visible,.legal-link:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
-.instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
-.tiktok{background:#000;border:2px solid #fff}
-.social-btn svg{width:22px;height:22px;fill:currentColor}
-.container{max-width:1040px;margin:auto;padding:15px 18px 45px}
-.section{margin:35px 0 45px}
-.section h2{text-align:center;font-size:clamp(21px,4vw,29px);margin-bottom:12px}
-.section>p{text-align:center;color:var(--muted);margin:0 auto 22px;max-width:760px;font-size:14px}
-.alert-box{background:#3b82f610;border:1px solid #3b82f644;border-left:5px solid var(--blue);padding:20px;border-radius:14px;margin:0 0 30px}
-.alert-box strong{display:block;color:#60a5fa;font-size:13px;letter-spacing:1px;margin-bottom:8px}
-.alert-box p{font-size:14px}
-.phones,.types,.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.phone,.type,.tip,.pattern,.card,.faq,.report{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:18px}
-.phone .num{font:700 18px monospace;color:#fca5a5;margin-bottom:5px}
-.phone .type-label{font-size:11px;color:#9ca3af;text-transform:uppercase;font-weight:700;margin-bottom:8px}
-.phone .desc,.type p,.tip p{font-size:13px;color:#cbd5e1}
-.phone .tag{display:inline-block;margin-top:10px;background:#f59e0b18;color:#fbbf24;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:700}
-.pattern{margin:24px 0}
-.pattern h3{margin-bottom:12px}
-.pattern ul,.card ul{list-style:none}
-.pattern li,.card li{padding:10px 0;border-bottom:1px solid #ffffff12;font-size:13px;color:#d1d5db}
-.pattern li:last-child,.card li:last-child{border:0}
-.mark{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--blue);border-radius:50%;font-size:11px;margin-right:8px}
-.type{display:flex;gap:13px;align-items:flex-start}
-.type-icon{flex:0 0 40px;height:40px;display:grid;place-items:center;background:#3b82f625;color:#60a5fa;border-radius:10px;font-weight:800}
-.type h4,.tip h4{margin-bottom:5px}
-.signs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.sign{font-size:10px;color:#fbbf24;background:#fbbf2418;border-radius:20px;padding:3px 8px}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0}
-.tab{border:1px solid #ffffff25;background:#ffffff0c;color:#cbd5e1;border-radius:30px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer}
-.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.panel{display:none}.panel.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card h3{margin-bottom:10px}
-.tip-num{display:grid;place-items:center;width:30px;height:30px;background:var(--blue);border-radius:50%;font-weight:800;margin-bottom:10px}
-.report{text-align:center;padding:26px;background:linear-gradient(135deg,#3b82f622,#1e3a8a22)}
-.report p{color:var(--muted);font-size:14px;margin:8px auto 18px;max-width:700px}
-.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
-.links a,.action-link{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:11px 20px;border-radius:30px;font-weight:700;font-size:13px}
-.faq{padding:0;margin:10px 0;overflow:hidden}
-.faq-q{width:100%;display:flex;justify-content:space-between;gap:15px;text-align:left;background:none;border:0;color:#fff;padding:16px;font-weight:700;cursor:pointer}
-.faq-q:after{content:"+";color:#60a5fa;font-size:20px;line-height:1}
-.faq.open .faq-q:after{content:"−"}
-.faq-a{display:none;padding:0 16px 16px;color:var(--muted);font-size:13px}
-.faq.open .faq-a{display:block}
-.legal-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:28px 0}
-.legal-link{background:transparent;border:1px solid #3b82f655;color:#60a5fa;border-radius:30px;padding:9px 16px;cursor:pointer;font-size:12px;font-weight:700}
-footer{text-align:center;padding:30px 18px;background:#0009;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-.footer-brand{font-size:21px;font-weight:800;color:#fff;margin-bottom:8px}.footer-brand span{color:var(--blue)}
-.footer-note{max-width:700px;margin:0 auto}
-.version{display:inline-block;margin-top:12px;color:#60a5fa;background:#3b82f622;padding:4px 12px;border-radius:20px}
-.modal{display:none;position:fixed;inset:0;z-index:100;background:#000d;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.modal-content{position:relative;background:#101522;border:1px solid #ffffff25;border-radius:16px;padding:25px;width:min(650px,100%);max-height:82vh;overflow:auto}
-.modal-content h3{padding-right:38px;margin-bottom:14px}
-.modal-content h4{color:#60a5fa;margin:18px 0 7px}
-.modal-content p,.modal-content li{font-size:13px;color:#cbd5e1;margin-bottom:9px}
-.modal-close{position:absolute;right:14px;top:14px;border:0;background:#ffffff18;color:#fff;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
-.modal-content ul{padding-left:20px}
-
-.rewards{background:linear-gradient(145deg,#111827ee,#0b1020ee);border:1px solid #8b5cf655;border-radius:20px;padding:22px;position:relative;overflow:hidden}
-.rewards:before{content:"";position:absolute;inset:-60% auto auto 55%;width:240px;height:240px;background:#8b5cf622;filter:blur(45px);border-radius:50%;pointer-events:none}
-.reward-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative}
-.reward-head h2{font-size:clamp(21px,4vw,28px)}
-.points-pill{background:#8b5cf622;border:1px solid #a78bfa66;color:#ddd6fe;padding:7px 13px;border-radius:30px;font-weight:800;font-size:13px}
-.reward-intro{color:var(--muted);font-size:13px;margin:8px 0 18px;position:relative}
-.mission{background:#ffffff08;border:1px solid #ffffff18;border-radius:14px;padding:17px;position:relative}
-.mission small{color:#c4b5fd;font-weight:800;letter-spacing:1px}
-.mission h3{margin:6px 0;font-size:17px}
-.mission p{color:#cbd5e1;font-size:13px;margin-bottom:13px}
-.reward-button{border:0;background:linear-gradient(100deg,#7c3aed,#3b82f6);color:white;padding:11px 17px;border-radius:30px;font-weight:800;cursor:pointer}
-.reward-button:disabled{opacity:.55;cursor:not-allowed}
-.reward-status{font-size:12px;color:#a7f3d0;margin-top:10px;min-height:20px}
-.reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
-.reward-badge{border:1px solid #ffffff18;background:#ffffff06;border-radius:13px;padding:13px;text-align:center;opacity:.48;filter:grayscale(1)}
-.reward-badge.unlocked{opacity:1;filter:none;border-color:#a78bfa77;background:#8b5cf615}
-.reward-badge .emoji{font-size:25px;display:block;margin-bottom:4px}
-.reward-badge strong{display:block;font-size:12px}
-.reward-badge span:last-child{font-size:10px;color:var(--muted)}
-.reward-footnote{font-size:11px;color:#9ca3af;margin-top:14px}
-
-@media(max-width:600px){header{padding:13px 15px}.secure-badge{font-size:9px}.hero{padding-top:32px}.social-links{flex-direction:column;align-items:center}.social-btn{width:min(270px,100%)}.container{padding-inline:14px}.type{padding:14px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.announcement {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 18px;
+  margin: 25px auto;
+  max-width: 650px;
+  text-align: center;
+  color: white;
+  background: radial-gradient(circle at top, #263b66, #080b16 70%);
+  border: 1px solid #d9b75c;
+  border-radius: 22px;
+  box-shadow: 0 0 25px #d9b75c55;
+  animation: glow 2s infinite alternate;
+  font-family: Arial, sans-serif;
+}
+.announcement h2 {
+  color: #ffd76a;
+  font-size: 27px;
+  text-shadow: 0 0 15px #ffbd35;
+  margin: 15px 0;
+}
+.announcement .time {
+  font-size: 35px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 18px #54c8ff;
+  margin: 18px 0;
+}
+.announcement p {
+  color: #dce5ff;
+  line-height: 1.7;
+}
+.announcement .tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #ffd76a;
+  border-radius: 30px;
+  color: #ffd76a;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+@keyframes glow {
+  from { box-shadow: 0 0 12px #d9b75c44; }
+  to { box-shadow: 0 0 35px #d9b75c99; }
+}
 </style>
-</head>
-<body>
-<div class="stars-bg" id="starsBg" aria-hidden="true"></div>
-<div class="site">
-<div class="ataturk-top">
-  <svg class="ataturk-signature" viewBox="0 0 620 150" role="img" aria-label="K. Atatürk imzası">
-    <text x="22" y="96">K. Atatürk</text>
-    <path class="swoosh" d="M28 116 C140 135 235 120 325 111 C410 102 500 108 585 83 C550 111 478 130 393 132 C355 133 335 126 350 119"/>
-  </svg>
-  <div class="ataturk-caption">TÜRKİYE CUMHURİYETİ'NİN KURUCUSU</div>
+
+<div class="announcement">
+  <div style="font-size:42px;">✨ 🚀 ✨</div>
+  <div class="tag">ÖNEMLİ DUYURU</div>
+
+  <h2>BAKIM MOLASI<br>BİTMİŞTİR!</h2>
+
+  <p>
+    Beklediğiniz an geldi!<br>
+    Hazırlıklarımız tamamlandı.
+  </p>
+
+  <div class="time">16:20</div>
+
+  <h2>YENİ SÜRÜM YAYINDA!</h2>
+
+  <p>
+    Yepyeni özellikler, geliştirmeler<br>
+    ve daha güzel bir deneyim sizleri bekliyor.
+  </p>
+
+  <div class="tag">DOLANDIRICI TESPİT • 1.1v</div>
+  <div style="margin-top:20px;color:#ffd76a;">
+    ★ BİZİ TAKİPTE KALIN ★
+  </div>
 </div>
-<div class="disclaimer-top">⚠️ ÖNEMLİ UYARI: Bu site resmî bir devlet kurumu değildir. Şifre, T.C. kimlik numarası, banka bilgisi veya SMS kodu istemez. İçerikler bilgilendirme amaçlıdır.</div>
-<header>
-  <div class="logo">Dolandırıcı<span>Tespit</span></div>
-  <div class="secure-badge">🔒 Güvenlik Bilgilendirmesi</div>
-</header>
-<section class="hero">
-  <h1>Dolandırıcılara Karşı Dijital Savunma Kalkanınız</h1>
-  <p>Telefon, mesaj ve sosyal medya üzerinden yapılan dolandırıcılık girişimlerini tanımayı ve kişisel bilgilerinizi korumayı öğrenin.</p>
-  <div class="social-links">
-    <a href="https://www.instagram.com/dolandiricitespitresmi/" target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram profilini aç">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.8-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
-      Instagram
-    </a>
-    <a href="https://www.tiktok.com/@dolandiricitespitresmi" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" aria-label="TikTok profilini aç">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.2a6.8 6.8 0 0 1-4.1-4.1A7.8 7.8 0 0 1 15.2 0h-4.1v15.1a2.9 2.9 0 1 1-2-2.8V8.1a7 7 0 1 0 6.1 7V7.7a10.8 10.8 0 0 0 6.3 2V5.6c-.7 0-1.3-.1-1.9-.4z"/></svg>
-      TikTok
-    </a>
-  </div>
-</section>
-<main class="container">
-  <div class="alert-box">
-    <strong>🔒 GÜVENLİK VE GİZLİLİK TAAHHÜDÜ</strong>
-    <p>Bu sayfa sizden asla şifre, T.C. kimlik numarası, banka kartı bilgisi veya SMS doğrulama kodu istemez. Şüpheli bir aramada telefonu kapatın; bankanızla yalnızca kartınızın arkasındaki veya resmî uygulamasındaki iletişim bilgileri üzerinden görüşün. Acil tehlike varsa 112'yi arayın.</p>
-  </div>
-
-  <section class="section rewards" aria-labelledby="rewardTitle">
-    <div class="reward-head">
-      <h2 id="rewardTitle">🎁 Güvenlik Kulübü</h2>
-      <div class="points-pill">⭐ Puanın: <span id="rewardPoints">0</span></div>
-    </div>
-    <p class="reward-intro">Mini görevleri tamamla, dijital rozetlerini aç ve güvenlik bilgini geliştir. Katılım ücretsizdir.</p>
-    <div class="mission">
-      <small>BUGÜNÜN GÜVENLİK GÖREVİ</small>
-      <h3 id="missionTitle">Şüpheli bağlantıyı tanı</h3>
-      <p id="missionText">Beklenmedik bir mesajdaki bağlantıya tıklamadan önce ne yapmalısın?</p>
-      <button class="reward-button" id="claimReward" type="button">Görevi tamamla · +10 puan</button>
-      <div class="reward-status" id="rewardStatus" aria-live="polite">Görevi tamamlayınca puanın bu cihazda kaydedilir.</div>
-    </div>
-    <div class="reward-grid" aria-label="Kazanılabilir dijital rozetler">
-      <div class="reward-badge" data-threshold="10"><span class="emoji">🛡️</span><strong>Dijital Kalkan</strong><span>10 puan</span></div>
-      <div class="reward-badge" data-threshold="30"><span class="emoji">🔎</span><strong>Dikkatli Dedektif</strong><span>30 puan</span></div>
-      <div class="reward-badge" data-threshold="60"><span class="emoji">🌟</span><strong>Güvenlik Yıldızı</strong><span>60 puan</span></div>
-      <div class="reward-badge" data-threshold="100"><span class="emoji">🏆</span><strong>Siber Bilinç Ustası</strong><span>100 puan</span></div>
-    </div>
-    <p class="reward-footnote">Not: Puanlar ve rozetler yalnızca bu tarayıcıda saklanan eğlenceli site içi başarılardır. Gerçek para, hediye kartı veya fiziksel ödül değildir. İsim, telefon ya da başka kişisel bilgi istenmez.</p>
-  </section>
-
-  <section class="section">
-    <h2>📞 Şüpheli Arama ve Mesajları Tanıyın</h2>
-    <p>Bu sayfada doğrulanmış bir dolandırıcı numara listesi bulunmamaktadır. Arayan numara tek başına güvenilirlik kanıtı değildir; numaralar taklit edilebilir.</p>
-    <div class="phones">
-      <article class="phone"><div class="num">Bilinmeyen numara</div><div class="type-label">Banka taklidi</div><div class="desc">Kendini banka çalışanı olarak tanıtıp şifre, kart bilgisi veya tek kullanımlık kod isteyen kişilere güvenmeyin.</div><span class="tag">ŞÜPHELİ TALEP</span></article>
-      <article class="phone"><div class="num">Sahte kargo mesajı</div><div class="type-label">Kargo / teslimat</div><div class="desc">Teslimat ücreti veya adres doğrulaması bahanesiyle gelen beklenmedik bağlantıları açmayın.</div><span class="tag">BAĞLANTIYI KONTROL ET</span></article>
-      <article class="phone"><div class="num">Sahte resmî arama</div><div class="type-label">Kamu kurumu taklidi</div><div class="desc">Savcılık, polis veya başka bir kurum adına para ya da gizli bilgi isteyen aramalara itibar etmeyin.</div><span class="tag">RESMÎ KANALDAN DOĞRULA</span></article>
-      <article class="phone"><div class="num">Yatırım teklifi</div><div class="type-label">Sahte kazanç vaadi</div><div class="desc">Garantili veya olağanüstü yüksek kazanç vaatleri ve acele para yatırma baskısı ciddi risk işaretidir.</div><span class="tag">PARA GÖNDERME</span></article>
-    </div>
-  </section>
-
-  <section class="pattern">
-    <h3>🔍 Dolandırıcılık girişimlerinde görülen uyarı işaretleri</h3>
-    <ul>
-      <li><span class="mark">1</span>Şifre, kart bilgisi veya SMS doğrulama kodu istenmesi.</li>
-      <li><span class="mark">2</span>“Hemen yapmazsan hesabın kapanacak” gibi zaman baskısı kurulması.</li>
-      <li><span class="mark">3</span>Tanımadığınız bağlantılardan ödeme veya giriş yapmanızın istenmesi.</li>
-      <li><span class="mark">4</span>Ödül, kargo veya iade bahanesiyle ön ödeme talep edilmesi.</li>
-      <li><span class="mark">5</span>Uzaktan erişim uygulaması yüklemenizin veya ekranınızı paylaşmanızın istenmesi.</li>
-      <li><span class="mark">6</span>Bir yakınınız gibi davranıp acil para isteyen bilinmeyen hesaptan mesaj gelmesi.</li>
-    </ul>
-  </section>
-
-  <section class="section">
-    <h2>⚠️ Yaygın Dolandırıcılık Taktikleri</h2>
-    <div class="types">
-      <article class="type"><div class="type-icon">01</div><div><h4>Aciliyet ve korku</h4><p>Hesabınızın kapatılacağı veya hakkınızda işlem başlatıldığı söylenerek acele karar vermeniz istenir.</p><div class="signs"><span class="sign">Zaman baskısı</span><span class="sign">Tehdit</span></div></div></article>
-      <article class="type"><div class="type-icon">02</div><div><h4>Kurum taklidi</h4><p>Banka, kargo şirketi veya kamu kurumu adı kullanılarak güveniniz kazanılmaya çalışılır.</p><div class="signs"><span class="sign">Sahte kimlik</span><span class="sign">Gizli bilgi talebi</span></div></div></article>
-      <article class="type"><div class="type-icon">03</div><div><h4>Sahte bağlantı</h4><p>Gerçek siteye benzeyen sayfalara yönlendirerek giriş bilgileri veya ödeme bilgileri istenir.</p><div class="signs"><span class="sign">Beklenmedik link</span><span class="sign">Sahte site</span></div></div></article>
-      <article class="type"><div class="type-icon">04</div><div><h4>Sahte yatırım</h4><p>Kesin kazanç veya risksiz getiri sözü verilerek para yatırmanız istenir.</p><div class="signs"><span class="sign">Garantili kazanç</span><span class="sign">Acele ödeme</span></div></div></article>
-      <article class="type"><div class="type-icon">05</div><div><h4>Duygusal güven istismarı</h4><p>İnternette kurulan ilişkinin ardından hediye, seyahat veya acil durum bahanesiyle para istenebilir.</p><div class="signs"><span cla
