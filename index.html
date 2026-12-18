@@ -1,46 +1,73 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Güncelleme Yapılıyor</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 20px;
-      text-align: center;
-    }
-    .box {
-      max-width: 440px;
-      width: 100%;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 32px 24px;
-    }
-    h1 { font-size: 24px; margin-bottom: 12px; color: #38bdf8; }
-    p { font-size: 15px; line-height: 1.6; color: #cbd5e1; margin-bottom: 16px; }
-    .tag {
-      display: inline-block;
-      font-size: 13px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-    }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <h1>Site Güncelleniyor</h1>
-    <p>Şu anda siteye yeni özellikler ve düzenlemeler ekliyoruz. Kısa süre içinde tekrar yayında olacağız.</p>
-    <span class="tag">Bakım Modu Aktif</span>
+<style>
+.announcement {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 18px;
+  margin: 25px auto;
+  max-width: 650px;
+  text-align: center;
+  color: white;
+  background: radial-gradient(circle at top, #263b66, #080b16 70%);
+  border: 1px solid #d9b75c;
+  border-radius: 22px;
+  box-shadow: 0 0 25px #d9b75c55;
+  animation: glow 2s infinite alternate;
+  font-family: Arial, sans-serif;
+}
+.announcement h2 {
+  color: #ffd76a;
+  font-size: 27px;
+  text-shadow: 0 0 15px #ffbd35;
+  margin: 15px 0;
+}
+.announcement .time {
+  font-size: 35px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 18px #54c8ff;
+  margin: 18px 0;
+}
+.announcement p {
+  color: #dce5ff;
+  line-height: 1.7;
+}
+.announcement .tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #ffd76a;
+  border-radius: 30px;
+  color: #ffd76a;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+@keyframes glow {
+  from { box-shadow: 0 0 12px #d9b75c44; }
+  to { box-shadow: 0 0 35px #d9b75c99; }
+}
+</style>
+
+<div class="announcement">
+  <div style="font-size:42px;">✨ 🚀 ✨</div>
+  <div class="tag">ÖNEMLİ DUYURU</div>
+
+  <h2>BAKIM MOLASI<br>BİTMİŞTİR!</h2>
+
+  <p>
+    Beklediğiniz an geldi!<br>
+    Hazırlıklarımız tamamlandı.
+  </p>
+
+  <div class="time">16:20</div>
+
+  <h2>YENİ SÜRÜM YAYINDA!</h2>
+
+  <p>
+    Yepyeni özellikler, geliştirmeler<br>
+    ve daha güzel bir deneyim sizleri bekliyor.
+  </p>
+
+  <div class="tag">DOLANDIRICI TESPİT • 1.1v</div>
+  <div style="margin-top:20px;color:#ffd76a;">
+    ★ BİZİ TAKİPTE KALIN ★
   </div>
-</body>
-</html>
+</div>
